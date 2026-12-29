@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Smita Nilesh//Wedding//MR
+BEGIN:VEVENT
+UID:vivah@smita-nilesh
+DTSTAMP:20261229T000000Z
+DTSTART:20270124T065700Z
+SUMMARY:शुभविवाह – स्मिता × निलेश
+LOCATION:वधूचे घरी – हरळी बु.\, विठ्ठल मंदिर समोर\, गुरव गल्ली
+END:VEVENT
+END:VCALENDAR
