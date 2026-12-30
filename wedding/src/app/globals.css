@@ -101,6 +101,7 @@
 .hero-rule{align-self:stretch;background:linear-gradient(transparent,var(--gold),transparent)}
 .hero-greet{font-family:var(--serif);font-size:1.6rem;margin:.6rem 0}
 .hero h1{font-size:clamp(2.3rem,5.4vw,4.8rem);margin:1rem 0;line-height:1.35}
+.hero-name{display:block;color:#e3c587;text-shadow:0 2px 18px rgba(213,180,119,.25);transform-origin:left center}
 .hero .and{display:block;font-size:1.3rem;font-weight:400;color:var(--muted)}
 .hero-request{max-width:34rem}
 .hero-photo{width:100%;max-width:440px;justify-self:center}

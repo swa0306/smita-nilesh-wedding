@@ -17,7 +17,9 @@ export default function RoyalIntro() {
 
   // मुख्य पान दिसताच auto scroll सुरू
   useEffect(() => {
-    if (stage === "gone" && invited) window.dispatchEvent(new Event("invitation:entered"));
+    if (stage !== "gone") return;
+    window.dispatchEvent(new Event("intro:done")); // hero animation
+    if (invited) window.dispatchEvent(new Event("invitation:entered")); // auto scroll
   }, [stage, invited]);
 
   const open = () => {

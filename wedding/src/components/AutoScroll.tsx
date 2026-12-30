@@ -3,26 +3,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronsDown, Pause } from "lucide-react";
 
 const SPEED = 55; // pixels प्रति सेकंद. हळू हवे असल्यास कमी करा.
+const START_AFTER = 3000; // ms: पहिल्या पानाचे animation दिसण्यासाठी थांबा
 
 export default function AutoScroll() {
   const [running, setRunning] = useState(false);
-  const delay = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  const stop = useCallback(() => { clearTimeout(delay.current); setRunning(false); }, []);
+  const wait = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const stop = useCallback(() => { clearTimeout(wait.current); setRunning(false); }, []);
 
   useEffect(() => {
-    const open = () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      delay.current = setTimeout(() => setRunning(true), 4500); // दार उघडून hero पाहायला वेळ
-    };
-    // पाहुण्याने स्वतः स्पर्श/scroll केल्यास लगेच थांबते
-    const user = (e: Event) => { if (!(e.target as Element | null)?.closest?.(".auto")) stop(); };
+    const start = () => { wait.current = setTimeout(() => setRunning(true), START_AFTER); };
+    // पाहुण्याने स्वतः स्पर्श/scroll केल्यास थांबते
+    const user = (e: Event) => { if (!(e.target as Element | null)?.closest?.(".auto, .music")) stop(); };
     const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
-    window.addEventListener("invitation:open", open);
+    window.addEventListener("invitation:entered", start);
     events.forEach((n) => window.addEventListener(n, user, { passive: true }));
     return () => {
-      clearTimeout(delay.current);
-      window.removeEventListener("invitation:open", open);
+      clearTimeout(wait.current);
+      window.removeEventListener("invitation:entered", start);
       events.forEach((n) => window.removeEventListener(n, user));
     };
   }, [stop]);
@@ -43,7 +40,7 @@ export default function AutoScroll() {
 
   return (
     <button type="button" className="fab auto" aria-pressed={running} aria-label={running ? "आपोआप scroll थांबवा" : "आपोआप scroll सुरू करा"}
-      onClick={() => { clearTimeout(delay.current); setRunning((r) => !r); }}>
+      onClick={() => { clearTimeout(wait.current); setRunning((r) => !r); }}>
       {running ? <Pause size={18} /> : <ChevronsDown size={18} />}
     </button>
   );
