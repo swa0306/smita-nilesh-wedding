@@ -2,49 +2,46 @@
 import { useEffect, useRef, useState } from "react";
 import { Music, Pause } from "lucide-react";
 
-/** तानपुऱ्यासारखा मंद सूर, ब्राउझरमध्येच तयार होतो. कोणतीही ऑडिओ फाईल लागत नाही. */
+/** निमंत्रणाची धून: public/audio/invitation-tune.mp3 बदलून दुसरे गाणे लावता येईल. */
 export default function MusicControl() {
+  const audio = useRef<HTMLAudioElement>(null);
   const [on, setOn] = useState(false);
-  const audio = useRef<{ ctx: AudioContext; timer: ReturnType<typeof setInterval> } | null>(null);
+  const [missing, setMissing] = useState(false);
 
-  const stop = () => {
-    if (!audio.current) return;
-    clearInterval(audio.current.timer);
-    void audio.current.ctx.close();
-    audio.current = null;
-  };
-  useEffect(() => stop, []);
-
-  const toggle = async () => {
-    if (on) { stop(); setOn(false); return; }
-    const ctx = new AudioContext();
-    await ctx.resume();
-    const out = ctx.createGain();
-    out.gain.value = 0.35;
-    out.connect(ctx.destination);
-    const notes = [196, 261.63, 261.63, 130.81]; // प सा सा सा
-    let i = 0;
-    const pluck = () => {
-      const f = notes[i++ % notes.length], t = ctx.currentTime;
-      [1, 2, 3, 4, 5].forEach((h) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.value = f * h;
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.16 / (h * h * 0.6 + 0.4), t + 0.08);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 4);
-        o.connect(g).connect(out);
-        o.start(t);
-        o.stop(t + 4.1);
-      });
+  useEffect(() => {
+    const el = audio.current;
+    if (!el) return;
+    el.volume = 0.7;
+    if (el.error) setMissing(true); // पान तयार होण्यापूर्वीच load फसले असल्यास
+    // "आमंत्रण उघडा" दाबल्यावर सुरू (त्या click मधूनच, म्हणून ब्राउझर परवानगी देतो)
+    const start = () => { el.play().catch(() => setOn(false)); };
+    let resume = false;
+    const visibility = () => {
+      if (document.hidden) { resume = !el.paused; el.pause(); }
+      else if (resume) start();
     };
-    pluck();
-    audio.current = { ctx, timer: setInterval(pluck, 1100) };
-    setOn(true);
+    window.addEventListener("invitation:open", start);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      window.removeEventListener("invitation:open", start);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
+
+  const toggle = () => {
+    const el = audio.current;
+    if (!el) return;
+    if (el.paused) el.play().catch(() => setOn(false));
+    else el.pause();
   };
 
   return (
-    <button type="button" className="fab music" onClick={toggle} aria-pressed={on} aria-label={on ? "संगीत थांबवा" : "संगीत सुरू करा"}>
-      {on ? <Pause size={18} /> : <Music size={18} />}
-    </button>
+    <>
+      <audio ref={audio} src="/audio/invitation-tune.mp3" loop preload="auto" onPlay={() => setOn(true)} onPause={() => setOn(false)} onError={() => setMissing(true)} />
+      {missing && <p role="alert" className="music-error">गाणे सापडले नाही: public/audio/invitation-tune.mp3</p>}
+      <button type="button" className="fab music" onClick={toggle} aria-pressed={on} aria-label={on ? "संगीत थांबवा" : "संगीत सुरू करा"}>
+        {on ? <Pause size={18} /> : <Music size={18} />}
+      </button>
+    </>
   );
 }

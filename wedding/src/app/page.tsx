@@ -1,5 +1,6 @@
 "use client";
 import { MotionConfig } from "motion/react";
+import AutoScroll from "@/components/AutoScroll";
 import BrideProfile from "@/components/BrideProfile";
 import Ceremonies from "@/components/Ceremonies";
 import Contact from "@/components/Contact";
@@ -43,6 +44,7 @@ export default function Page() {
         </main>
         <RoyalFooter />
         <MusicControl />
+        <AutoScroll />
       </div>
     </MotionConfig>
   );

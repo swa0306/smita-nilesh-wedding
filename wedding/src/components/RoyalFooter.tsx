@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
-import { Mandala, Reveal, ShareButton } from "./shared";
+import { Mandala, Reveal } from "./shared";
+import { ShareButton } from "./Share";
 
 export default function RoyalFooter() {
   return (

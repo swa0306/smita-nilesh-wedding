@@ -6,6 +6,7 @@ import { Letters, Mandala } from "./shared";
 
 export default function RoyalIntro() {
   const [stage, setStage] = useState<"cover" | "opening" | "gone">("cover");
+  const [invited, setInvited] = useState(false); // "आमंत्रण उघडा" दाबले का
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -14,8 +15,15 @@ export default function RoyalIntro() {
     return () => { document.body.style.overflow = ""; };
   }, [stage]);
 
+  // मुख्य पान दिसताच auto scroll सुरू
+  useEffect(() => {
+    if (stage === "gone" && invited) window.dispatchEvent(new Event("invitation:entered"));
+  }, [stage, invited]);
+
   const open = () => {
+    setInvited(true);
     window.scrollTo(0, 0);
+    window.dispatchEvent(new Event("invitation:open")); // संगीत (click मधूनच सुरू करावे लागते)
     if (reduce) return setStage("gone");
     setStage("opening");
     setTimeout(() => setStage("gone"), 1700);

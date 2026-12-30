@@ -2,8 +2,6 @@
 import Image from "next/image";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
-import { Share2 } from "lucide-react";
-import { shareMessage } from "@/data/wedding";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -97,28 +95,5 @@ export function Divider() {
         <motion.path key={d} d={d} variants={{ h: { pathLength: 0 }, s: { pathLength: 1 } }} transition={{ duration: 1.6 }} />
       ))}
     </motion.svg>
-  );
-}
-
-export function ShareButton({ className = "btn" }: { className?: string }) {
-  const [note, setNote] = useState("");
-  const share = async () => {
-    const url = window.location.href.split("#")[0];
-    const full = `${shareMessage}\n\n${url}`;
-    try {
-      if (navigator.share) return await navigator.share({ title: "स्मिता × निलेश शुभविवाह", text: full });
-      await navigator.clipboard.writeText(full);
-      setNote("निमंत्रण कॉपी झाले!");
-    } catch (e) {
-      if ((e as Error).name === "AbortError") return;
-      window.prompt("हे निमंत्रण कॉपी करा:", full);
-    }
-    setTimeout(() => setNote(""), 3000);
-  };
-  return (
-    <span className="share">
-      <button type="button" className={className} onClick={share}><Share2 size={18} /> Share Invitation</button>
-      <span role="status" className="share-note">{note}</span>
-    </span>
   );
 }

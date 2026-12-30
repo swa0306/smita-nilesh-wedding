@@ -1,6 +1,7 @@
 import { MessageCircle, Phone } from "lucide-react";
-import { phones, shareMessage } from "@/data/wedding";
-import { Reveal, ShareButton } from "./shared";
+import { phones } from "@/data/wedding";
+import { Reveal } from "./shared";
+import { ShareOptions } from "./Share";
 
 export default function Contact() {
   return (
@@ -17,8 +18,7 @@ export default function Contact() {
           </Reveal>
         ))}
       </div>
-      <ShareButton className="btn btn-gold" />
-      <a className="wa-share" href={`https://wa.me/?text=${encodeURIComponent(shareMessage)}`} target="_blank" rel="noopener noreferrer">WhatsApp वर निमंत्रण पाठवा</a>
+      <ShareOptions />
     </section>
   );
 }

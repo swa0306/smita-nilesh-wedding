@@ -88,7 +88,9 @@
 .menu a[aria-current]{color:var(--gold)}
 .menu .close{display:block;position:absolute;right:1rem;top:1rem;color:var(--gold)}
 .fab{position:fixed;z-index:40;right:1rem;width:46px;height:46px;border-radius:50%;display:grid;place-content:center;background:var(--black);color:var(--gold);border:1px solid var(--gold)}
-.fab.music{bottom:1rem}.fab.top{bottom:4.6rem}
+.fab.music{bottom:1rem}.fab.auto{bottom:4.6rem}.fab.top{bottom:8.2rem}
+.music-error{position:fixed;z-index:60;left:1rem;right:4.6rem;bottom:1rem;width:fit-content;background:var(--black);color:var(--gold);border:1px solid var(--gold);padding:.4rem .8rem;font-size:.95rem}
+.share-options{display:flex;flex-direction:column;align-items:center;gap:1.4rem}.share-options .actions{justify-content:center}
 .music[aria-pressed="true"]{animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(213,180,119,.6)}100%{box-shadow:0 0 0 14px rgba(213,180,119,0)}}
 
@@ -173,7 +175,6 @@
 .contact-item{padding:1.5rem}.contact-item+.contact-item{border-left:1px solid var(--muted)}
 .contact-item .actions{justify-content:center}
 .phone{font-family:var(--en);font-size:2.4rem;color:var(--gold);font-variant-numeric:lining-nums}
-.wa-share{display:block;width:fit-content;margin:1.4rem auto 0;text-decoration:underline;color:var(--gold)}
 
 .family{display:grid;grid-template-columns:1fr 1px 1.2fr;gap:clamp(1.5rem,5vw,4rem);padding:6rem clamp(1.5rem,8vw,8rem) 3rem;text-align:center}
 .family-rule{background:linear-gradient(transparent,var(--muted),transparent)}
